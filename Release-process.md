@@ -14,6 +14,7 @@ This is a documentation about the chemfiles release process.
 1. Update the CHANGELOG.md file with the release date.
 2. Tag the last commit on the `release-X.Y` branch `X.Y.0`.
 3. Check that all CI services pass (Travis and Appveyor)
+4. Create a new release in [Github](https://github.com/chemfiles/chemfiles/releases/new)
 4. Update the code in [chemfiles/conda-recipes](https://github.com/chemfiles/conda-recipes)
     - Update the version of the library
     - Build the recipes on OS X

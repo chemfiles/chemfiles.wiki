@@ -30,6 +30,8 @@ Now we can update the Julia binding, as it depends on the conda recipes and the 
 3. Check test coverage for this binding.
 4. Tag a new release and send it to METADATA.jl
 
+Do not forget to check that all the documentations are up to date, and that compiled versions are available in the gh-pages branch for each repository.
+
 ## Celebrate and announce
 
 1. Celebrate :cake: :tada: 

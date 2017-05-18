@@ -3,11 +3,12 @@ This is a documentation about the chemfiles release process.
 ## Creating a release candidate and updating the bindings
 
 1. Create a new branch named `release-X.Y` from `master`
-2. Tag the release candidate `X.Y.0-rc1`
-3. Update all the Python, Fortran and Rust bindings using the diff of `include/chemfiles.h` from the last release.
-4. Update the tests for these bindings.
-5. Check test coverage for these bindings.
-6. Fix any bugs on the library, and create new release candidates. Go back to 3 as needed.
+2. Update the VERSION file 
+3. Tag the release candidate `X.Y.0-rc1`
+4. Update all the Python, Fortran and Rust bindings using the diff of `include/chemfiles.h` from the last release.
+5. Update the tests for these bindings.
+6. Check test coverage for these bindings.
+7. Fix any bugs on the library, and create new release candidates. Go back to 3 as needed.
 
 ## Creating the release and packaging
 

@@ -1,39 +1,42 @@
-This is a documentation about the chemfiles release process.
+This is the documentation about the chemfiles release process.
 
-## Creating a release candidate and updating the bindings
+## Creating a release candidate and checking that is builds
 
 1. Create a new branch named `release-X.Y` from `master`
 2. Update the VERSION file 
 3. Tag the release candidate `X.Y.0-rc1`
-4. Update all the Python, Fortran and Rust bindings using the diff of `include/chemfiles.h` from the last release.
-5. Update the tests for these bindings.
-6. Check test coverage for these bindings.
-7. Fix any bugs on the library, and create new release candidates. Go back to 3 as needed.
+4. Upload the release to https://build.opensuse.org/package/show/home:Luthaf/chemfiles and check that the code build in a variety of Linux environment
+5. Create a new **DRAFT** PR to https://github.com/conda-forge/chemfiles-lib-feedstock/, checking that the code builds nicely on conda-forge
+6. Fix any bugs, create a new release candidate, and go back to 4. as needed.
+
+## Updating the bindings
+
+7. Update all bindings using the diff of `include/chemfiles.h` from the last release.
+      - For the Julia binding, use a local build of the conda recipe `chemfiles-lib`
+8. Update the tests for the bindings.
+9. Check test coverage for the bindings.
+10. Fix any bugs, create new release candidates, and go back to 4. as needed.
 
 ## Creating the release and packaging
 
-1. Update the CHANGELOG.md file with the release date.
-2. Tag the last commit on the `release-X.Y` branch `X.Y.0`.
-3. Check that all CI services pass (Travis and Appveyor)
-4. Create a new release in [Github](https://github.com/chemfiles/chemfiles/releases/new)
-4. Update the code in [chemfiles/conda-recipes](https://github.com/chemfiles/conda-recipes)
-    - Update the version of the library
-    - Build the recipes on OS X
-    - Build the recipes on Linux
-5. Update the build script and the archive in [mingw32-chemfiles](https://build.opensuse.org/package/show/home:Luthaf/mingw32-chemfiles)
-6. Update the build script and the archive in [mingw64-chemfiles](https://build.opensuse.org/package/show/home:Luthaf/mingw64-chemfiles)
-7. Update the sub-module, tag a new release and package it for Python, Fortran and Rust bindings.
+11. Update the CHANGELOG.md file with the final release date.
+12. Tag the release `X.Y.Z`.
+13. Check that the documentation is being generated and uploaded from Travis
+14. Create a new release in [Github](https://github.com/chemfiles/chemfiles/releases/new)
+15. Update the library on https://build.opensuse.org/package/show/home:Luthaf/chemfiles
+16. Update the library on the https://github.com/conda-forge/chemfiles-lib-feedstock/ PR and merge it
 
-Now we can update the Julia binding, as it depends on the conda recipes and the open-suse build for Windows.
+## Release the bindings and package them
 
-1. Update the Julia bindings using the diff of `include/chemfiles.h` from the last release.
-2. Update the tests for this binding.
-3. Check test coverage for this binding.
-4. Tag a new release and send it to METADATA.jl
-
-Do not forget to check that all the documentations are up to date, and that compiled versions are available in the gh-pages branch for each repository.
+17. Update the sub-module, and tag a new release for the bindings
+18. Publish rust bindings to crates.io
+19. Publish Python bindings
+  - create a new PR to https://github.com/conda-forge/chemfiles-python-feedstock/ and merge it
+  - create a new PR to https://github.com/conda-forge/chemfiles-feedstock/ and merge it
+  - build all wheels and upload them to PyPI
+20. Publish Julia bindings using https://github.com/JuliaRegistries/Registrator.jl
 
 ## Celebrate and announce
 
-1. Celebrate :cake: :tada: 
-2. Announce it to the world
+21. Celebrate :cake: :tada: 
+22. Announce it to the world

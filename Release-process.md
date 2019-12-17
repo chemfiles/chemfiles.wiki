@@ -11,7 +11,7 @@ This is the documentation about the chemfiles release process.
 
 ## Updating the bindings
 
-7. Update all bindings using the diff of `include/chemfiles.h` from the last release.
+7. Update all bindings using the diff of `include/chemfiles/capi/*.h` from the last release.
       - For the Julia binding, use a local build of the conda recipe `chemfiles-lib`
 8. Update the tests for the bindings.
 9. Check test coverage for the bindings.

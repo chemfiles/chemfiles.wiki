@@ -7,12 +7,13 @@ This is the documentation about the chemfiles release process.
 3. Tag the release candidate `X.Y.0-rc1`
 4. Upload the release to https://build.opensuse.org/package/show/home:Luthaf/chemfiles and check that the code build in a variety of Linux environment
 5. Create a new **DRAFT** PR to https://github.com/conda-forge/chemfiles-lib-feedstock/, checking that the code builds nicely on conda-forge
-6. Fix any bugs, create a new release candidate, and go back to 4. as needed.
+6. Update https://github.com/JuliaPackaging/Yggdrasil/blob/master/C/Chemfiles/build_tarballs.jl, checking that the code builds on the platforms used for julia bindings
+   - Also update the build.jl file with `generate_buildjl.jl C/Chemfiles/build_tarballs.jl`
+7. Fix any bugs, create a new release candidate, and go back to 4. as needed.
 
 ## Updating the bindings
 
 7. Update all bindings using the diff of `include/chemfiles/capi/*.h` from the last release.
-      - For the Julia binding, use a local build of the conda recipe `chemfiles-lib`
 8. Update the tests for the bindings.
 9. Check test coverage for the bindings.
 10. Fix any bugs, create new release candidates, and go back to 4. as needed.

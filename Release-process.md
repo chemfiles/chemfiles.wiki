@@ -5,7 +5,7 @@ This is the documentation about the chemfiles release process.
 1. Create a new branch named `release-X.Y` from `master`
 2. Update the VERSION file 
 3. Tag the release candidate `X.Y.0-rc1`
-4. Upload the release to https://build.opensuse.org/package/show/home:Luthaf/chemfiles and check that the code build in a variety of Linux environment
+4. Upload the release to https://build.opensuse.org/package/show/home:Luthaf/chemfiles-staging and check that the code build in a variety of Linux environment
 5. Create a new **DRAFT** PR to https://github.com/conda-forge/chemfiles-lib-feedstock/, checking that the code builds nicely on conda-forge
 6. Update https://github.com/JuliaPackaging/Yggdrasil/blob/master/C/Chemfiles/build_tarballs.jl, checking that the code builds on the platforms used for julia bindings
    - Also update the build.jl file with `generate_buildjl.jl C/Chemfiles/build_tarballs.jl`

@@ -23,7 +23,7 @@ This is the documentation about the chemfiles release process.
 12. Tag the release `X.Y.Z`.
 13. Check that the documentation is being generated and uploaded from Travis
 14. Create a new release in [Github](https://github.com/chemfiles/chemfiles/releases/new)
-15. Update the library on https://build.opensuse.org/package/show/home:Luthaf/chemfiles
+15. Build the library and upload it to https://github.com/chemfiles/chemfiles-prebuilt
 16. Update the library on the https://github.com/conda-forge/chemfiles-lib-feedstock/ PR and merge it
 
 ## Release the bindings and package them

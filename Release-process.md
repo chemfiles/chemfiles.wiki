@@ -34,7 +34,7 @@ This is the documentation about the chemfiles release process.
   - create a new PR to https://github.com/conda-forge/chemfiles-python-feedstock/ and merge it
   - create a new PR to https://github.com/conda-forge/chemfiles-feedstock/ and merge it
   - build all wheels and upload them to PyPI with twine
-20. Publish Julia bindings using https://pkg.julialang.org/registrator/
+20. Publish Julia bindings using https://juliahub.com/ui/Packages
 
 ## Celebrate and announce
 
